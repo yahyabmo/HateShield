@@ -21,22 +21,25 @@
   --carte: #FFFFFF;
   --trait: #EFE3C2;
   --accent-texte: var(--violet);
+  --point: rgba(99, 67, 238, .10);
+  --halo1: rgba(139, 108, 255, .22);
+  --halo2: rgba(255, 158, 187, .30);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #17122E; --bg2: #1E1840; --ink: #FFF6DE; --doux: #B9B1D6; --carte: #231C44; --trait: #2F2756; --accent-texte: #A592FF;
+    --bg: #160F33; --bg2: #21154A; --ink: #FFF6DE; --doux: #B9B1D6; --carte: #231C44; --trait: #2F2756; --accent-texte: #A592FF; --point: rgba(255, 246, 222, .07); --halo1: rgba(124, 92, 255, .38); --halo2: rgba(255, 120, 170, .22);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #17122E; --bg2: #1E1840; --ink: #FFF6DE; --doux: #B9B1D6; --carte: #231C44; --trait: #2F2756; --accent-texte: #A592FF;
+  --bg: #160F33; --bg2: #21154A; --ink: #FFF6DE; --doux: #B9B1D6; --carte: #231C44; --trait: #2F2756; --accent-texte: #A592FF; --point: rgba(255, 246, 222, .07); --halo1: rgba(124, 92, 255, .38); --halo2: rgba(255, 120, 170, .22);
   color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 20px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; position: relative; isolation: isolate; background: var(--bg); color: var(--ink); font: 17px/1.55 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3 { font-family: Gabarito, "Arial Black", sans-serif; letter-spacing: -.04em; line-height: .95; margin: 0; text-wrap: balance; }
 p { margin: 0; }
 a { color: inherit; }
@@ -272,3 +275,17 @@ a { color: inherit; }
   .cta::after { width: 120px; height: 120px; left: -55px; bottom: -70px; }
   .preuve { gap: 8px; }
 }
+
+/* ---------- background: glows from the logo colours and a soft dot grid ---------- */
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(720px 560px at 88% 6%, var(--halo1), transparent 70%),
+    radial-gradient(620px 520px at 4% 22%, var(--halo2), transparent 70%),
+    radial-gradient(760px 600px at 96% 52%, var(--halo1), transparent 70%),
+    radial-gradient(640px 560px at 0% 74%, var(--halo2), transparent 70%),
+    radial-gradient(800px 520px at 60% 98%, var(--halo1), transparent 70%); }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(var(--point) 1.2px, transparent 1.6px) 0 0 / 26px 26px;
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0,0,0,.35) 60%, #000);
+  mask-image: linear-gradient(180deg, #000, rgba(0,0,0,.35) 60%, #000); }
+.riviere-section { background: radial-gradient(55% 60% at 50% 100%, color-mix(in srgb, var(--rose) 45%, transparent), transparent 72%), color-mix(in srgb, var(--bg2) 82%, transparent); }
