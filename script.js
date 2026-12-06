@@ -51,8 +51,14 @@
         tour++;
       };
       var boucle = 0;
-      var lancer = function () { if (!boucle) { cycle(); boucle = setInterval(cycle, 6500); } };
-      var arreter = function () { clearInterval(boucle); boucle = 0; minuteurs.forEach(clearTimeout); minuteurs = []; };
+      // The first cleaning waits for the phone to land (entrance animation, about 1.5 s).
+      var premier = true;
+      var lancer = function () {
+        if (boucle) return;
+        var depart = function () { cycle(); boucle = setInterval(cycle, 6500); };
+        if (premier) { premier = false; boucle = setTimeout(depart, 900); } else depart();
+      };
+      var arreter = function () { clearInterval(boucle); clearTimeout(boucle); boucle = 0; minuteurs.forEach(clearTimeout); minuteurs = []; };
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (es) { es[0].isIntersecting ? lancer() : arreter(); }, { threshold: .25 }).observe(hero);
       } else lancer();
